@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.env
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tiff
+*.tif
+*~
