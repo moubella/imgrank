@@ -118,7 +118,32 @@ Or with exiftool:
 exiftool my-image.jpg
 ```
 
+## Per-image keywords with mapping.csv
+
+Instead of applying the same keywords to all images, you can assign specific keywords to each image.
+
+#### 1. Create a `mapping.csv` file
+
+Each row is: filename, then its keywords.
+
+```
+image1.jpg,keyword1,keyword2
+image2.jpg,keyword3
+image3.jpg,keyword4,keyword5,keyword6
+```
+
+#### 2. Run the injector with the mapping
+
+```bash
+python injector.py --mapping mapping.csv
+```
+
+Each image gets only its own keywords. No shared `keywords.txt` needed in this mode.
+
+---
+
 ## How it works
 
 1. **renamer.py** — Converts images to JPEG and renames them with your keywords (`keyword1-keyword2-keywordn.jpg`)
 2. **injector.py** — Reads `keywords.txt` and injects EXIF/IPTC metadata (title, subject, comments, tags) into each image, using the filename as the title
+3. **injector.py --mapping mapping.csv** — Reads `mapping.csv` and injects per-image keywords instead of using `keywords.txt`
